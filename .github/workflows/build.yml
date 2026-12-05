@@ -1,0 +1,18 @@
+name: Build & tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilation
+        run: make
+      - name: Exécution des programmes d'exemple
+        run: make test

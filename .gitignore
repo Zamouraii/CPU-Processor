@@ -1,0 +1,14 @@
+# Exécutable
+simulateur
+simulateur.exe
+*.o
+
+# Fichiers intermédiaires générés à chaque exécution
+binaire.txt
+hexa.txt
+
+# Éditeurs / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
