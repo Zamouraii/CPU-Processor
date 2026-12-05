@@ -6,7 +6,7 @@
 Un **assembleur** et un **simulateur de processeur**, écrits en C, pour un processeur RISC 32 bits pédagogique.
 Le programme lit un fichier en langage assembleur, vérifie sa syntaxe, le traduit en code machine, puis l'exécute instruction par instruction sur un processeur simulé (32 registres, drapeaux d'état, 64 Kio de mémoire).
 
-> 🇬🇧 *A 32-bit CPU simulator and two-pass assembler written in C, built for a computer architecture course. The rest of this page is in French.*
+> **English** — *A 32-bit CPU simulator and two-pass assembler written in C, built for a computer architecture course. The rest of this page is in French.*
 
 ---
 
@@ -100,13 +100,12 @@ La compilation et les tests sont relancés automatiquement sous Linux et macOS �
 Le programme enchaîne trois étapes, chacune dans son propre module :
 
 ```mermaid
-flowchart LR
-    A["programme .asm"] --> B["verif_syntaxe.c<br/>analyse lexicale<br/>et syntaxique"]
-    B -- "programme valide" --> C["traducteur.c<br/>assembleur<br/>en deux passes"]
-    C --> D["binaire.txt"]
-    D --> E["hexa.txt"]
-    E --> F["execution.c<br/>simulation<br/>du processeur"]
-    F --> G["sorties"]
+flowchart TD
+    A["programme .asm"] --> B["1. Vérification de la syntaxe<br/>verif_syntaxe.c"]
+    B -- "erreur" --> X["message d'erreur<br/>avec numéro de ligne"]
+    B -- "programme valide" --> C["2. Traduction en code machine<br/>traducteur.c"]
+    C -- "binaire.txt → hexa.txt" --> D["3. Exécution<br/>execution.c"]
+    D --> E["sorties du programme"]
 ```
 
 1. **Vérification de la syntaxe** ([`src/verif_syntaxe.c`](src/verif_syntaxe.c)).
