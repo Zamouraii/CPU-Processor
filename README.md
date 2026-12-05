@@ -77,21 +77,33 @@ Echec lors de l'analyse syntaxique
 
 ## Compiler et lancer
 
-Il suffit d'un compilateur C (GCC ou Clang), sans aucune dépendance.
+Il suffit d'un compilateur C (GCC ou Clang), sans aucune autre dépendance.
+
+**1. Récupérer le projet** : bouton vert **Code → Download ZIP** en haut de cette page, ou bien :
 
 ```bash
 git clone https://github.com/Zamouraii/CPU-Processor.git
 cd CPU-Processor
-
-make                                    # ou : gcc -Wall -o simulateur src/*.c
-./simulateur examples/factorielle.asm   # exécute un programme assembleur
-
-make test                               # lance tous les exemples et vérifie leurs résultats
 ```
 
-Sous Windows (MinGW) : `gcc -Wall -o simulateur.exe src/*.c` puis `simulateur.exe examples\factorielle.asm`.
+**2. Compiler** :
 
-La compilation et les tests sont relancés automatiquement sous Linux et macOS à chaque modification, via GitHub Actions.
+```bash
+gcc -Wall -o simulateur src/*.c
+```
+
+**3. Lancer un programme** :
+
+```bash
+./simulateur examples/factorielle.asm
+```
+
+Le programme demande une valeur : tapez par exemple `5` puis Entrée, il affiche `Sortie : 120`.
+Pour essayer votre propre programme, écrivez-le dans un fichier texte en suivant les [règles d'écriture](#écrire-un-programme), puis lancez `./simulateur mon_programme.asm`.
+
+Sous Windows, avec [MinGW / MSYS2](https://www.msys2.org/) : `gcc -Wall -o simulateur.exe src/*.c` puis `simulateur.exe examples\factorielle.asm`.
+
+Avec `make` : `make` compile, et `make test` lance tous les exemples en vérifiant leurs résultats. Ces tests sont aussi relancés automatiquement sous Linux et macOS à chaque modification, via GitHub Actions.
 
 ---
 
@@ -253,3 +265,5 @@ La [documentation développeur](docs/documentation-developpeur.pdf) décrit chaq
 ## Auteurs
 
 Projet réalisé en binôme par **Théophile Denis** et **Oscar Français**, dans le cadre du cours d'architecture des ordinateurs.
+
+Contact : [frcsoscar@gmail.com](mailto:frcsoscar@gmail.com)
